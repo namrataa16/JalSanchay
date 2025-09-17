@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Visualization Test - JalSanchay</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .threejs-container {
+            width: 100%;
+            height: 500px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #87CEEB, #98FB98);
+            position: relative;
+        }
+        
+        .controls {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>JalSanchay 3D Visualization Test</h1>
+        <p>This page tests if the 3D visualization system works correctly.</p>
+        
+        <div class="controls">
+            <button class="btn" onclick="initVisualization()">Initialize 3D Scene</button>
+            <button class="btn" onclick="resetCamera()">Reset Camera</button>
+            <button class="btn" onclick="toggleWireframe()">Toggle Wireframe</button>
+            <button class="btn" onclick="toggleAnimation()">Toggle Animation</button>
+            <button class="btn" onclick="showSampleSystem()">Show Sample System</button>
+        </div>
+        
+        <div id="threejs-container" class="threejs-container">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666;">
+                <div style="text-align: center;">
+                    <i style="font-size: 3rem; margin-bottom: 1rem;">🏠</i>
+                    <h3>Click "Initialize 3D Scene" to start</h3>
+                    <p>This will test the 3D rainwater harvesting system visualization</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info">
+            <h4>Test Status:</h4>
+            <div id="status">Ready to test...</div>
+        </div>
+    </div>
+
+    <script src="js/visualization.js"></script>
+    <script>
+        let visualization;
+        
+        function updateStatus(message, isError = false) {
+            const status = document.getElementById('status');
+            status.innerHTML = message;
+            status.style.color = isError ? 'red' : 'green';
+        }
+        
+        function initVisualization() {
+            try {
+                if (typeof THREE === 'undefined') {
+                    updateStatus('❌ Three.js library not loaded', true);
+                    return;
+                }
+                
+                updateStatus('⏳ Initializing 3D scene...');
+                
+                visualization = new RTRWH3DVisualization('threejs-container');
+                window.rtrwhVisualization = visualization;
+                
+                setTimeout(() => {
+                    updateStatus('✅ 3D scene initialized successfully! You should see a building with environment.');
+                }, 1000);
+                
+            } catch (error) {
+                updateStatus('❌ Failed to initialize: ' + error.message, true);
+                console.error('Initialization error:', error);
+            }
+        }
+        
+        function showSampleSystem() {
+            if (!visualization) {
+                updateStatus('❌ Please initialize the 3D scene first', true);
+                return;
+            }
+            
+            // Create sample assessment data
+            const sampleAssessment = {
+                optimalSystem: {
+                    type: 'hybrid',
+                    components: ['Storage tank', 'Recharge well', 'First flush diverter']
+                },
+                storageRequirements: {
+                    recommended: 5000,
+                    minimum: 2000,
+                    tankType: 'Underground concrete',
+                    pumpRequired: true
+                },
+                harvestingPotential: {
+                    annual: 216000,
+                    daily: 592,
+                    efficiency: 0.75
+                },
+                propertyData: {
+                    soilType: 'clay'
+                }
+            };
+            
+            try {
+                visualization.visualizeSystem(sampleAssessment);
+                updateStatus('✅ Sample rainwater harvesting system displayed! You should see tanks, wells, and pipes.');
+            } catch (error) {
+                updateStatus('❌ Failed to show system: ' + error.message, true);
+                console.error('Visualization error:', error);
+            }
+        }
+        
+        // Test Three.js availability on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof THREE !== 'undefined') {
+                updateStatus('✅ Three.js library loaded successfully. Ready to test 3D visualization.');
+            } else {
+                updateStatus('❌ Three.js library not found. 3D visualization will not work.', true);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JalSanchay</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Dashboard Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-tint logo-icon"></i>
+                <span class="logo-text">JalSanchay</span>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Welcome User</span>
+                    <span class="user-type" id="userType">Individual</span>
+                </div>
+                <div class="user-menu" id="userMenu">
+                    <button class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-history"></i>
+                            History
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a href="index.html" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-menu">
+                <a href="#assessment" class="menu-item active" data-section="assessment">
+                    <i class="fas fa-calculator"></i>
+                    <span>New Assessment</span>
+                </a>
+                <a href="#results" class="menu-item" data-section="results">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Results & Analysis</span>
+                </a>
+                <a href="#visualization" class="menu-item" data-section="visualization">
+                    <i class="fas fa-cube"></i>
+                    <span>3D Visualization</span>
+                </a>
+                <a href="#history" class="menu-item" data-section="history">
+                    <i class="fas fa-history"></i>
+                    <span>Assessment History</span>
+                </a>
+                <a href="#resources" class="menu-item" data-section="resources">
+                    <i class="fas fa-book"></i>
+                    <span>Resources</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="help-card">
+                    <i class="fas fa-question-circle"></i>
+                    <h4>Need Help?</h4>
+                    <p>Get assistance with your assessment</p>
+                    <button class="btn-secondary btn-small">
+                        <i class="fas fa-headset"></i>
+                        Contact Support
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <!-- Assessment Section -->
+            <section id="assessment-section" class="content-section active">
+                <div class="section-header">
+                    <h2 class="section-title">Rainwater Harvesting Assessment</h2>
+                    <p class="section-subtitle">Enter your property details to get personalized recommendations</p>
+                </div>
+
+                <div class="assessment-form-container">
+                    <form class="assessment-form" id="assessmentForm">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-home"></i>
+                                Basic Information
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Property Name</label>
+                                    <input type="text" name="propertyName" class="form-input" placeholder="e.g., My Home" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" name="location" class="form-input" placeholder="City, State, Pincode" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Number of Occupants</label>
+                                    <input type="number" name="occupants" class="form-input" min="1" max="50" placeholder="4" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Property Type</label>
+                                    <select name="propertyType" class="form-input" required>
+                                        <option value="">Select type</option>
+                                        <option value="residential">Residential</option>
+                                        <option value="commercial">Commercial</option>
+                                        <option value="industrial">Industrial</option>
+                                        <option value="institutional">Institutional</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Roof Details -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-building"></i>
+                                Roof Details
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Total Roof Area (sq.m)</label>
+                                    <input type="number" name="roofArea" class="form-input" min="10" step="0.1" placeholder="150" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Roof Type</label>
+                                    <select name="roofType" class="form-input" required>
+                                        <option value="">Select roof type</option>
+                                        <option value="concrete">Concrete/RCC</option>
+                                        <option value="tiles">Clay Tiles</option>
+                                        <option value="metal">Metal Sheet</option>
+                                        <option value="asbestos">Asbestos Sheet</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Roof Slope</label>
+                                    <select name="roofSlope" class="form-input" required>
+                                        <option value="">Select slope</option>
+                                        <option value="flat">Flat (0-5°)</option>
+                                        <option value="low">Low Slope (5-15°)</option>
+                                        <option value="medium">Medium Slope (15-30°)</option>
+                                        <option value="steep">Steep Slope (30°+)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Building Height (floors)</label>
+                                    <input type="number" name="buildingHeight" class="form-input" min="1" max="50" placeholder="2" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Site Conditions -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-map"></i>
+                                Site Conditions
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Available Open Space (sq.m)</label>
+                                    <input type="number" name="openSpace" class="form-input" min="0" step="0.1" placeholder="50">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Soil Type</label>
+                                    <select name="soilType" class="form-input" required>
+                                        <option value="">Select soil type</option>
+                                        <option value="clay">Clay</option>
+                                        <option value="sandy">Sandy</option>
+                                        <option value="loamy">Loamy</option>
+                                        <option value="rocky">Rocky</option>
+                                        <option value="unknown">Unknown</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Groundwater Depth (if known)</label>
+                                    <input type="number" name="groundwaterDepth" class="form-input" min="0" placeholder="15" step="0.1">
+                                    <small class="form-help">Depth in meters</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Existing Water Source</label>
+                                    <select name="waterSource" class="form-input">
+                                        <option value="">Select source</option>
+                                        <option value="municipal">Municipal Supply</option>
+                                        <option value="borewell">Borewell</option>
+                                        <option value="well">Open Well</option>
+                                        <option value="tanker">Water Tanker</option>
+                                        <option value="multiple">Multiple Sources</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Water Usage -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i class="fas fa-tint"></i>
+                                Water Usage
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Daily Water Consumption (liters)</label>
+                                    <input type="number" name="waterConsumption" class="form-input" min="50" step="10" placeholder="800">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Purpose of Harvested Water</label>
+                                    <select name="waterPurpose" class="form-input" multiple>
+                                        <option value="drinking">Drinking (after treatment)</option>
+                                        <option value="domestic">Domestic Use</option>
+                                        <option value="gardening">Gardening</option>
+                                        <option value="recharge">Groundwater Recharge</option>
+                                        <option value="toilet">Toilet Flushing</option>
+                                    </select>
+                                    <small class="form-help">Hold Ctrl/Cmd to select multiple options</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Budget Range (₹)</label>
+                                    <select name="budget" class="form-input">
+                                        <option value="">Select budget</option>
+                                        <option value="low">Under ₹50,000</option>
+                                        <option value="medium">₹50,000 - ₹1,50,000</option>
+                                        <option value="high">₹1,50,000 - ₹3,00,000</option>
+                                        <option value="premium">Above ₹3,00,000</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Implementation Timeline</label>
+                                    <select name="timeline" class="form-input">
+                                        <option value="">Select timeline</option>
+                                        <option value="immediate">Immediate (1-2 months)</option>
+                                        <option value="short">Short term (3-6 months)</option>
+                                        <option value="medium">Medium term (6-12 months)</option>
+                                        <option value="long">Long term (1+ years)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary btn-large" id="assessmentBtn">
+                                <i class="fas fa-calculator"></i>
+                                <span class="btn-text">Generate Assessment</span>
+                                <div class="btn-loader" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                            </button>
+                            <button type="button" class="btn-secondary btn-large" onclick="resetForm()">
+                                <i class="fas fa-redo"></i>
+                                Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Assessment Results</h2>
+                    <p class="section-subtitle">Your personalized rainwater harvesting analysis</p>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- 3D Visualization Section -->
+            <section id="visualization-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">3D System Visualization</h2>
+                    <p class="section-subtitle">Interactive 3D model of your rainwater harvesting system</p>
+                </div>
+
+                <div class="visualization-container">
+                    <div class="viz-controls">
+                        <button class="viz-btn" onclick="resetCamera()">
+                            <i class="fas fa-home"></i>
+                            Reset View
+                        </button>
+                        <button class="viz-btn" onclick="toggleWireframe()">
+                            <i class="fas fa-cube"></i>
+                            Wireframe
+                        </button>
+                        <button class="viz-btn" onclick="toggleAnimation()">
+                            <i class="fas fa-play"></i>
+                            Animate
+                        </button>
+                        <button class="viz-btn" onclick="captureScreenshot()">
+                            <i class="fas fa-camera"></i>
+                            Screenshot
+                        </button>
+                    </div>
+                    <div id="threejs-container" class="threejs-container">
+                        <div class="loading-viz" id="vizLoading">
+                            <i class="fas fa-cube fa-spin"></i>
+                            <p>Loading 3D Visualization...</p>
+                        </div>
+                    </div>
+                    <div class="viz-info">
+                        <div class="info-panel">
+                            <h4>System Components</h4>
+                            <div class="component-list" id="componentList">
+                                <!-- Components will be dynamically added -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Assessment History</h2>
+                    <p class="section-subtitle">View and compare your previous assessments</p>
+                </div>
+
+                <div class="history-container">
+                    <div class="history-filters">
+                        <input type="text" placeholder="Search assessments..." class="search-input">
+                        <select class="filter-select">
+                            <option value="all">All Assessments</option>
+                            <option value="recent">Last 30 days</option>
+                            <option value="completed">Completed</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <!-- History items will be dynamically added -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources Section -->
+            <section id="resources-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Resources & Guidelines</h2>
+                    <p class="section-subtitle">Educational materials and implementation guides</p>
+                </div>
+
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>CGWB Guidelines</h3>
+                        <p>Official guidelines from Central Ground Water Board for rainwater harvesting implementation.</p>
+                        <a href="#" class="btn-secondary">Download PDF</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Installation Guide</h3>
+                        <p>Step-by-step installation instructions for different types of rainwater harvesting systems.</p>
+                        <a href="#" class="btn-secondary">View Guide</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Video Tutorials</h3>
+                        <p>Watch practical demonstrations of rainwater harvesting system installation and maintenance.</p>
+                        <a href="#" class="btn-secondary">Watch Videos</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Cost Calculator</h3>
+                        <p>Detailed cost breakdown calculator for different components and system configurations.</p>
+                        <a href="#" class="btn-secondary">Calculate</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/assessment.js"></script>
+    <script src="js/visualization.js"></script>
+</body>
+</html>
